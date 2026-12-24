@@ -5,7 +5,7 @@ Hepsinin ücretsiz planı vardır; planlar zamanla değişebilir, kayıt olmadan
 limitlere bakın. Gerçek sırlar **asla** repoya girmez: `.env.cloud` ve `.env.render` git'te yok sayılır.
 
 > Ücretsiz Render servisi 15 dk hareketsizlikte uyur; ilk istek 30-60 sn sürebilir. Bu bir
-> demo kısıtıdır. `keepalive.yml` iş akışı bunu azaltır.
+> demo kısıtıdır.
 
 ## 1. Supabase (veritabanı)
 
@@ -70,11 +70,11 @@ Gerekirse önce `brew install libpq` ile `psql` kurun. Betik tekrar çalıştır
 `demo@berber.test` / `Demo1234`; müşteri: `musteri@berber.test` / `Demo1234`;
 rezervasyon sayfası: `/book/demo-berber`.
 
-## 6. Keep-alive
+## 6. Uyku ve ücretsiz kota
 
-Repo → Settings → Secrets and variables → Actions → **New repository secret**:
-`DEMO_API_URL` = Render adresi. `keepalive.yml` 14 dakikada bir sağlık ucunu çağırır; bu hem
-Render'ı hem Supabase'i (7 gün hareketsizlikte duraklar) uyanık tutar.
+`synthetic.yml` günde bir canlı demoyu sınar; bu istek Supabase'i (7 gün hareketsizlikte duraklar) uyanık tutar.
+Render'ı sürekli uyanık tutmayın: ücretsiz saatler hesaptaki tüm servislerce paylaşılır, bitince hepsi askıya
+alınır (`Free Tier Usage Exceeded`). Kullanılmayan servisleri panelden kapatın.
 
 ## 7. Vitrin
 
