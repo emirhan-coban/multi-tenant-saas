@@ -2,16 +2,18 @@ name: Synthetic
 
 # Canlı demoyu düzenli sınar (salt okunur Playwright). PR'ları bloklamaz; kırmızı olursa
 # Actions sekmesinde ve e-posta bildiriminde görünür. Elle de çalıştırılabilir.
+# Günde bir çalışması aynı zamanda Supabase'in 7 günlük hareketsizlik duraklatmasını önler. Daha sık
+# çalıştırmayın: Render'ın ücretsiz saatleri hesaptaki tüm servislerce paylaşılır.
 on:
   schedule:
-    - cron: "17 */6 * * *"
+    - cron: "17 6 * * *"
   workflow_dispatch:
 
 jobs:
   live:
     name: Canlı demo
     runs-on: ubuntu-24.04 # Playwright 1.55 ubuntu-26.04 desteklemiyor
-    timeout-minutes: 15
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4

@@ -117,7 +117,7 @@ the versioned 3D shop designer. These are public demo credentials for fake data.
 ## Known limitations
 
 - Free-tier hosting means cold starts (see the note above) and Supabase pauses idle projects after
-  7 days; a scheduled workflow (`.github/workflows/keepalive.yml`) pings the API to prevent that.
+  7 days; the daily synthetic check (`.github/workflows/synthetic.yml`) hits the demo and prevents that.
 - The public demo runs with e-mail delivery disabled and billing in demo mode (no real payments).
   Production mode (`APP_SECURITY_DEV_SECRETS_ALLOWED=false`) requires live Gmail credentials and
   real secrets; see [`docs/deploy-free.md`](docs/deploy-free.md#bilinçli-demo-ödünleri).

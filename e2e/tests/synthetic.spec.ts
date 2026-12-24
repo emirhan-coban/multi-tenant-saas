@@ -4,8 +4,17 @@ const API = process.env.E2E_API_URL ?? 'https://saas-backend-ms03.onrender.com';
 const SLUG = process.env.E2E_SHOP_SLUG ?? 'demo-berber';
 
 test('API sağlık ucu ayakta (soğuk başlangıç için bekler)', async ({ request }) => {
-  await expect.poll(async () => (await request.get(`${API}/api/health`, { timeout: 60_000 })).status(),
-    { timeout: 80_000, intervals: [3_000] }).toBe(200);
+  // Ücretsiz Render servisi uykudan 1-2 dakikada kalkar. Zaman aşımı/ağ hatası yoklamayı bitirmesin,
+  // yeniden denensin; süre dolunca son durum raporda görünür.
+  test.setTimeout(270_000);
+  await expect.poll(async () => {
+    const res = await request.get(`${API}/api/health`, { timeout: 60_000 })
+      .catch((e: Error) => `istek hatası: ${e.message.split('\n')[0]}`);
+    if (typeof res === 'string') return res;
+    // Askıya alınmış servis beklemekle kalkmaz: hemen ve açık bir nedenle başarısız ol.
+    if (res.headers()['x-render-routing'] === 'suspend') throw new Error('Render servisi askıda (kota/fatura): Render panelini kontrol edin');
+    return res.status();
+  }, { timeout: 240_000, intervals: [10_000] }).toBe(200);
 });
 
 test('güvenlik başlıkları ve önbellek ilkesi yayında', async ({ request }) => {
